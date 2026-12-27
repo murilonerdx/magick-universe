@@ -59,7 +59,7 @@ def vestir():
     ph=[(.150,-.012),(.21,-.010),(.262,-.012),(.285,-.008),(.288,0),(.262,.001),(.21,.002),(.166,.002),(.158,.012),(.155,.020),(.158,.021),(.154,.052),(.150,.053),(.142,.085),(.120,.14),(.094,.20),(.070,.26),(.048,.32),(.030,.37),(.015,.41),(.0005,.425)]
     torno('GEO-luma_chapeu',ph,[roxo,ouro],cab,faixa=lambda j:1 if j in(10,11) or j in(3,) else 0,def_=chap,espessura=0)
     # íris verde própria: distância ao centro guardada em cada vértice da pupila
-    m=bpy.data.materials.new('luma.iris'); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; b=n['Principled BSDF']; b.inputs['Roughness'].default_value=.12; b.inputs['Coat Weight'].default_value=.6
+    m=bpy.data.materials.new('luma.iris'); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; b=n['Principled BSDF']; b.inputs['Roughness'].default_value=.12; b.inputs['Coat Weight'].default_value=.15
     a=n.new('ShaderNodeAttribute'); a.attribute_name='raio'; r=n.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=0; e[0].color=(.002,.002,.003,1); e[1].position=1; e[1].color=(.004,.03,.012,1)
     for x,c in((.40,(.002,.002,.003)),(.46,(.06,.42,.10)),(.70,(.02,.26,.07)),(.86,(.012,.12,.04))): e.new(x).color=(*c,1)
     l.new(a.outputs['Fac'],r.inputs[0]); l.new(r.outputs[0],b.inputs['Base Color'])
@@ -78,10 +78,13 @@ def aplicar(nome,peso=1,so=lambda b:True):
         if o is None or not so(b) or q not in('.location','.rotation_euler','.rotation_quaternion','.scale'): continue
         x=getattr(o,q[1:])
         for i,v in d.items(): x[i]+=(v-x[i])*peso
+ABRE=.07
 def olhar(lado=0,cima=0):
     # o alvo dos olhos fica parado no mundo: sem isto a pupila some quando a cabeça inclina. lado e cima em graus, em relação ao rosto
     bpy.context.view_layer.update(); B=RIG.data.bones; P=RIG.pose.bones
-    M=P['DEF-Head'].matrix@B['DEF-Head'].matrix_local.inverted(); a=B['MSTR-TGT-Eyes'].matrix_local.copy(); a.translation+=Vector((.88*math.tan(math.radians(lado)),0,.88*math.tan(math.radians(cima)))); P['MSTR-TGT-Eyes'].matrix=M@a; bpy.context.view_layer.update()
+    M=P['DEF-Head'].matrix@B['DEF-Head'].matrix_local.inverted(); a=B['MSTR-TGT-Eyes'].matrix_local.copy(); a.translation+=Vector((.88*math.tan(math.radians(lado)),0,.88*math.tan(math.radians(cima)))); P['MSTR-TGT-Eyes'].matrix=M@a
+    for q,g in(('L',1),('R',-1)): P['TGT-Eye.'+q].location=B['TGT-Eye.'+q].matrix_local.to_3x3().inverted()@Vector((ABRE*g,0,0)) # abre os olhos: retos demais parecem vesgos (medido em tabela visual)
+    bpy.context.view_layer.update()
 def dedos(nome,lado): aplicar(nome,1,lambda b:b.endswith(lado) and ('Finger' in b or 'Splay' in b))
 def braco_solto(lado='.L',abre=0,dobra=.35):
     # braço em FK, caído ao lado do corpo; as poses prontas da Ellie seguram a pochete, que a Luma não tem
