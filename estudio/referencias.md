@@ -32,5 +32,7 @@ No KayKit a medida usa a melhor velocidade constante para cada ciclo; com o noss
 ## Virada para o Blender
 Personagem esculpido por código (blocos ou arredondado) não convenceu o dono do projeto duas vezes. Regra nova: **personagem vem pronto de artista, com licença livre; o estúdio cuida de atuação, cenário, luz, câmera, efeitos, som e montagem.**
 - Sprite (Blender Studio, CC-BY): 15 animações prontas, rosto completo. A caminhada `ANI-Sprite_Walk` avança de verdade: 0,0068 m por quadro em -Y, até o quadro ~200, com pé plantado.
-- Rosto: `ACT-MouthCorner.L/R` x+ (R espelhado) sobe o canto, y- alarga; `Jaw` rotação x abre; `MSTR-TGT-Eyes` é o alvo do olhar; `MSTR-Eyebrow` y sobe. Não use `animation_data_clear()`: apaga os controles do rosto.
+- Rosto: `ACT-MouthCorner.L/R` x+ (R espelhado) sobe o canto, y- alarga; `Jaw` rotação x abre; olhar: mire `TGT-Eye.L` e `TGT-Eye.R` em separado, com ~18 graus de abertura para fora (alvo único deixa vesgo), e deixe a cabeça (`FK-Head`) fazer o giro maior; `MSTR-Eyebrow` y sobe. Não use `animation_data_clear()`: apaga os controles do rosto.
 - Custo: 960x540, 16 amostras, 4 núcleos: cerca de 25 s por quadro. Sem placa de vídeo, 1 min de filme leva cerca de 10 h; com GPU cai muito.
+- Ajuste por cima de uma animação pronta: aplique o quadro, solte a ação (`action=None`) e só então mexa nos ossos; senão o render recalcula e apaga.
+- A caminhada original troca de pose a cada 2 quadros. Com câmera em movimento, troque a interpolação CONSTANT por BEZIER.

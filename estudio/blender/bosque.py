@@ -9,7 +9,12 @@ for o in list(bpy.data.objects):
     if o.type in('LIGHT','CAMERA'): bpy.data.objects.remove(o)
 rig=bpy.data.objects['RIG-Sprite']; rig.animation_data_create(); ac=bpy.data.actions['ANI-Sprite_Walk']; rig.animation_data.action=ac; rig.animation_data.action_slot=ac.slots[0]
 acn=ac.copy(); rig.animation_data.action=acn; rig.animation_data.action_slot=acn.slots[0]
-MEUS=('ACT-MouthCorner.L','ACT-MouthCorner.R','MSTR-TGT-Eyes','MSTR-Eyebrow.L','MSTR-Eyebrow.R','Jaw')
+MEUS=('ACT-MouthCorner.L','ACT-MouthCorner.R','MSTR-TGT-Eyes','TGT-Eye.L','TGT-Eye.R','AIM-Eye.L','AIM-Eye.R','CTR-Eye.L','CTR-Eye.R','MSTR-Eyebrow.L','MSTR-Eyebrow.R','Jaw')
+for c in acn.layers[0].strips[0].channelbags[0].fcurves: # a caminhada vem em passos de 2 quadros; com câmera andando isso treme
+    for k in c.keyframe_points:
+        if k.interpolation=='CONSTANT': k.interpolation='BEZIER'; k.handle_left_type=k.handle_right_type='AUTO_CLAMPED'
+    c.update()
+OLHO=.22; CABECA=next(n for n in('FK-Head','Head','CTR-Head','MSTR-Head') if n in rig.pose.bones); print('CABECA',CABECA)
 cb=acn.layers[0].strips[0].channelbags[0]; fcs=[c for c in cb.fcurves if any(f'"{m}"' in c.data_path for m in MEUS)]; print('CURVAS',len(fcs),[(c.data_path[-40:],c.array_index) for c in fcs][:6]); [cb.fcurves.remove(c) for c in fcs]
 def rosto(sorri,sob,boca): # canto da boca: x+ sobe, y- alarga; medido no rig
     pb=rig.pose.bones
@@ -89,15 +94,23 @@ gu=por(guia,(0,0,0),0,.0065,nome='guia'); lg=luz('POINT',(0,0,0),None,.34,(1,.70
 cd=bpy.data.cameras.new('cam'); cam=bpy.data.objects.new('cam',cd); cen.objects.link(cam); s.camera=cam; cd.lens=44; cd.clip_start=.005; cd.dof.use_dof=True; cd.dof.aperture_fstop=5.0
 suave=lambda x:(lambda t:t*t*(3-2*t))(max(0,min(1,x)))
 def quadro(f):
-    s.frame_set(f); t=f/24; y=.8-.0068*f
+    rig.animation_data.action=acn; rig.animation_data.action_slot=acn.slots[0]; s.frame_set(f); rig.animation_data.action=None; t=f/24; # solta a ação: senão o render recalcula e apaga os ajustes
+    y=.8-.0068*f
     k=suave((f-70)/30); p=Vector((.105-.040*k+.018*math.sin(t*1.9),y-.10-.045*k+.012*math.sin(t*1.1),.165-.030*k+.014*math.sin(t*2.6)+.003*math.sin(t*7))); gu.location=p; lg.location=p
     for o,x,yy,z,h,v in vag: o.location=(x+.05*math.sin(t*v+h),yy+.05*math.cos(t*v*.8+h),alt(x,yy)+z+.03*math.sin(t*v*1.6+h)); o.scale=(.0016*(.35+.65*max(0,math.sin(t*2.2*v+h*3))),)*3
     u=(f-40)/110; c=Vector((-.10+.04*u,y-.50-.04*u,.070+.012*u)); al=Vector((.022,y,.108)); cam.location=c; cam.rotation_euler=(al-c).to_track_quat('-Z','Y').to_euler(); cd.dof.focus_distance=(Vector((0,y-.05,.1))-c).length
     a=suave((f-92)/12); rosto(.25+.75*a,.0035*suave((f-86)/8),15*a+3*a*math.sin(t*9))
-    pb=rig.pose.bones['MSTR-TGT-Eyes']; M=pb.matrix.copy(); olho=Vector((0,y-.05,.128)); M.translation=rig.matrix_world.inverted()@(olho+Vector(((p.x-olho.x)*.95,-.20,(p.z-olho.z)*1.1))); pb.matrix=M
+    # olhar: os olhos deste rig só parecem retos com ~18 graus de abertura para fora (medido em tabela visual); mirar os dois no mesmo ponto deixa vesgo. A cabeça faz o giro maior.
+    olho=Vector((0,y-.03,.128)); d=p-olho; gx=max(-.6,min(.6,math.atan2(d.x,-d.y))); gz=max(-.2,min(.3,math.atan2(d.z,math.hypot(d.x,d.y))))
+    pb=rig.pose.bones; bpy.context.view_layer.update(); cb_=pb[CABECA]; m=cb_.matrix.copy(); h=m.translation.copy(); cb_.matrix=Matrix.Translation(h)@Matrix.Rotation(gx*.62,4,'Z')@Matrix.Rotation(-gz*.35,4,'X')@Matrix.Translation(-h)@m
+    bpy.context.view_layer.update()
+    for l,g in(('L',1),('R',-1)):
+        a0=pb['AIM-Eye.'+l].head.copy(); an=gx*.62+gx*OLHO+g*.31; al=pb['TGT-Eye.'+l].matrix.copy(); al.translation=a0+Vector((math.sin(an),-math.cos(an),math.tan(.10+gz*.3)))*.14; pb['TGT-Eye.'+l].matrix=al
     bpy.context.view_layer.update()
 r=s.render; r.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=am; c.use_adaptive_sampling=True; c.adaptive_threshold=.08; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=7; c.sample_clamp_indirect=3; c.use_fast_gi=False; c.seed=0; r.use_persistent_data=True; r.use_motion_blur=os.environ.get('BORRAO','0')=='1'; r.motion_blur_shutter=.4
-r.resolution_x=1920; r.resolution_y=1080; r.resolution_percentage=round(esc*100); r.use_compositing=False; r.use_sequencer=False; r.film_transparent=False; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.7
+r.resolution_x=1920; r.resolution_y=1080; r.resolution_percentage=round(esc*100); r.use_compositing=False
+if os.environ.get('RECORTE'): r.use_border=True; r.use_crop_to_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=.24,.66,.30,.92
+r.use_sequencer=False; r.film_transparent=False; s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'; s.view_settings.exposure=.7
 try: r.image_settings.media_type='IMAGE'
 except Exception: pass
 r.image_settings.file_format='PNG'; r.threads_mode='FIXED'; r.threads=int(os.environ.get('FIOS','4')); os.makedirs(saida,exist_ok=True)
