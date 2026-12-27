@@ -90,13 +90,13 @@ Crie também as skills `/novo-episodio`, `/previa`, `/renderizar` e `/revisar` e
 Se algo falhar, corrija a causa e meça de novo. Nunca afrouxe o critério para passar.
 
 ## 7. Referências
-Estude os princípios, sem copiar personagens, cenas ou marcas: os 12 princípios da animação; desenhos de "mangueira de borracha" dos anos 1930; teatro de sombras e silhueta; luz de fim de tarde em animação de fantasia; jogos de 16 bits para paleta e dithering; linguagem de câmera de curtas em blocos. Pesquise só para resolver uma dúvida concreta e anote a fonte em `estudio/referencias.md`.
+Estude os princípios, sem copiar personagens, cenas ou marcas: os 12 princípios da animação; desenhos de "mangueira de borracha" dos anos 1930; teatro de sombras e silhueta; luz de fim de tarde em animação de fantasia; jogos de 16 bits para paleta e dithering; linguagem de câmera de curtas em blocos. Pesquise só para resolver uma dúvida concreta e anote a fonte em `docs/research.md`.
 
 ## 8. Permissões e limites
 - **Pode, sem perguntar:** criar e editar arquivos deste repositório; instalar dependências do projeto; rodar node, python, blender, ffmpeg e navegador; renderizar; usar vozes até 1.000 créditos da ElevenLabs por episódio; fazer commit e push no branch de trabalho.
 - **Pergunte antes:** gastar além disso, gerar vídeo ou imagem pagos, publicar em rede social, apagar trabalho meu.
 - Registre as permissões em `.claude/settings.json` com comandos específicos, sem liberar tudo.
-- **Direitos:** personagens, texturas, músicas e nomes originais, ou com licença livre anotada em `CREDITOS.md`. Pode ter estética de blocos, mas sem arquivos, logotipo ou personagens da Mojang. Não use a palavra Minecraft como nome da série.
+- **Direitos:** personagens, texturas, músicas e nomes originais, ou com licença livre anotada em `CREDITS.md`. Pode ter estética de blocos, mas sem arquivos, logotipo ou personagens da Mojang. Não use a palavra Minecraft como nome da série.
 
 ## 9. Como falar comigo
 Em português simples. Mostre resultado visual cedo: teste de estilo, animatic e vídeo final. Em cada entrega diga o que ficou bom, o que ainda está fraco e qual é o próximo passo. Se uma decisão for reversível, decida e siga.

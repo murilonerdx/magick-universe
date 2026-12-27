@@ -5,7 +5,7 @@ import bpy,sys,os,math,random,time
 from mathutils import Vector,Matrix,Euler,noise
 A=sys.argv[sys.argv.index('--')+1:]; saida=A[0]; esc=float(A[2]) if len(A)>2 else .5; am=int(A[3]) if len(A)>3 else 16
 qs=list(range(*(lambda a,b:(int(a),int(b)+1))(*A[1].split('-')))) if '-' in A[1] else [int(x) for x in A[1].split(',')]
-RAIZ='/home/user/magick-universe/'; PH=RAIZ+'assets/baixados/polyhaven/'; s=bpy.context.scene; random.seed(11)
+RAIZ=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))+'/'; PH=RAIZ+'assets/baixados/polyhaven/'; s=bpy.context.scene; random.seed(11)
 exec(open(RAIZ+'estudio/blender/luma.py').read())
 for o in list(bpy.data.objects):
     if o.type in('LIGHT','CAMERA'): bpy.data.objects.remove(o)

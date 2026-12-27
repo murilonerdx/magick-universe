@@ -18,7 +18,7 @@ Qualquer outro arquivo é de outro agente: peça, não edite.
 Quem assiste não leu a bíblia nem o roteiro. Uma fala só entra se, vendo só o filme, dá para responder: **com quem ela fala, por que agora, e o que muda depois**. Fala que cita algo que ainda não apareceu na imagem ou no som sai ou é reescrita.
 
 ## Como trabalhar
-Sorteio sempre com semente. Caminhos livres para o ator e para a câmera. Só arte original ou de licença livre anotada em `CREDITOS.md`.
+Sorteio sempre com semente. Caminhos livres para o ator e para a câmera. Só arte original ou de licença livre anotada em `CREDITS.md`.
 
 ## Aceito quando
 Mundo montado em menos de 5 s; `verificar.mjs` aprovado; o lugar da ação se destaca do fundo.
