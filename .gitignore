@@ -1,0 +1,5 @@
+renders/
+assets/baixados/
+*.blend1
+__pycache__/
+.venv/
