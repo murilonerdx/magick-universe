@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables="[]"><head><meta charset="utf-8"><title>O Cristal que Canta</title>
+<style>
+@font-face { font-family: "Pixelify Sans"; src: url("assets/pixelify.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Nunito"; src: url("assets/nunito.woff2") format("woff2"); font-weight: 800; }
+body { margin: 0; background: #0b0a1c; }
+#root { position: relative; overflow: hidden; width: {{L}}px; height: {{A}}px; }
+#cena { position: absolute; left: 0; top: 0; width: {{L}}px; height: {{A}}px; }
+.leg { position: absolute; left: 0; width: 100%; bottom: {{LEG}}px; text-align: center; }
+.leg span { display: inline-block; font: 800 {{TL}}px "Nunito"; color: #fff; padding: 6px 26px 10px; background: rgba(11, 10, 28, .62); }
+.tit { position: absolute; left: 0; width: 100%; text-align: center; color: #eaf8ff; font-family: "Pixelify Sans"; }
+#ep { top: {{EP}}px; font-size: {{TE}}px; font-weight: 600; }
+#cr { bottom: {{CR}}px; font-size: {{TC}}px; line-height: 1.5; color: #c9d3f2; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="{{L}}" data-height="{{A}}">
+<canvas id="cena" data-l="{{L}}" data-a="{{A}}" data-layout-ignore></canvas>
+{{LEGENDAS}}
+<div id="ep" class="tit clip" data-start="57.6" data-duration="2.4" data-track-index="2"><div id="ep-t">Episódio 1: O Cristal que Canta</div></div>
+<div id="cr" class="tit clip" data-start="57.9" data-duration="2.1" data-track-index="3"><div id="cr-t">História, direção, animação e música: Magick Universe com Claude<br>Voz: ElevenLabs</div></div>
+<audio id="som" data-start="0" data-duration="60" data-track-index="5" data-volume="1" src="assets/som.wav"></audio>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script>
+window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true });
+{{TWEENS}}
+tl.fromTo("#ep-t", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, 57.6);
+tl.fromTo("#cr-t", { opacity: 0 }, { opacity: 1, duration: .5, ease: "power2.out" }, 58);
+tl.to(["#ep-t", "#cr-t"], { opacity: 0, duration: .4, ease: "power2.in" }, 59.5);
+tl.to({}, { duration: .001 }, 59.999); window.__timelines.main = tl;
+</script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node estudio/verificar.mjs:*)",
+      "Bash(node estudio/eventos.mjs:*)",
+      "Bash(node estudio/montar.mjs:*)",
+      "Bash(node estudio/quadro.mjs:*)",
+      "Bash(node estudio/previa.mjs:*)",
+      "Bash(node estudio/renderizar.mjs:*)",
+      "Bash(python3 estudio/conferir.py:*)",
+      "Bash(python3 estudio/bocas.py:*)",
+      "Bash(python3 serie/ep01/curta/som.py:*)",
+      "Bash(blender -b -P cenas/teste_rig.py:*)",
+      "Bash(blender -b -P serie/teaser/cena.py:*)",
+      "Bash(npm ci)",
+      "Bash(ffprobe:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}

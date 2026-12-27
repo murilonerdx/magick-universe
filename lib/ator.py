@@ -246,7 +246,7 @@ class Ator:
     def _perna(s, quadril, pe):
         """IK de dois ossos + rolamento da sola. -> (joelho, tornozelo, R coxa, R canela)"""
         c, y, z, sinal, apoio, alt = pe; F, X = frente(y), direita(y); m = MEIA_SOLA
-        def base(up, fw): x = (fw.cross(up)).normalized(); return Matrix((x, up.cross(x), up)).transposed()
+        def base(up, fw): x = (X - up * X.dot(up)).normalized(); return Matrix((x, up.cross(x), up)).transposed()
         chao = Vector((c.x, c.y, z + alt)); bx, by = X, F
         for _ in range(60):
             sx = -1 if bx.z > 0 else 1; sy = (-1 if by.z > 0 else 1) if sinal is None else sinal

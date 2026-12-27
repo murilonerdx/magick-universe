@@ -1,0 +1,9 @@
+// Gera o projeto HyperFrames de um curta: node estudio/montar.mjs serie/ep01/curta 16x9|9x16 -> renders/<nome>-<formato>/
+import { build } from 'esbuild'; import fs from 'node:fs'; import path from 'node:path';
+const [dir, fmt = '16x9'] = process.argv.slice(2), raiz = path.resolve(import.meta.dirname, '..'), org = path.resolve(dir), dest = path.join(raiz, 'renders', path.relative(raiz, org).replace(/[\\/]/g, '-').replace(/^serie-/, '') + '-' + fmt), v = fmt === '9x16';
+fs.mkdirSync(path.join(dest, 'assets'), { recursive: true }); const { LEGENDAS } = await import(path.join(org, 'filme.js'));
+await build({ entryPoints: [path.join(org, 'app.js')], bundle: true, outfile: path.join(dest, 'app.js'), format: 'iife', minify: true, logLevel: 'error' });
+const T = v ? { L: 1080, A: 1920, LEG: 690, TL: 64, EP: 1130, TE: 56, CR: 540, TC: 32 } : { L: 1920, A: 1080, LEG: 88, TL: 50, EP: 800, TE: 60, CR: 92, TC: 30 }; let leg = '', tw = '';
+LEGENDAS.forEach(([a, b, t], i) => { const s = (a / 24).toFixed(3), d = ((b - a) / 24).toFixed(3); leg += `<div id="leg${i}" class="leg clip" data-start="${s}" data-duration="${d}" data-track-index="1"><span id="leg${i}-t">${t}</span></div>\n`; tw += `tl.fromTo("#leg${i}-t", { opacity: 0 }, { opacity: 1, duration: .12 }, ${s});\n`; });
+let h = fs.readFileSync(path.join(org, 'modelo.html'), 'utf8').replace('{{LEGENDAS}}', leg).replace('{{TWEENS}}', tw); for (const k in T) h = h.replaceAll(`{{${k}}}`, T[k]); fs.writeFileSync(path.join(dest, 'index.html'), h);
+fs.copyFileSync(path.join(raiz, 'node_modules/gsap/dist/gsap.min.js'), path.join(dest, 'assets/gsap.min.js')); for (const k of ['pixelify', 'nunito']) fs.copyFileSync(path.join(raiz, `estudio/fontes/${k}.woff2`), path.join(dest, `assets/${k}.woff2`)); const som = path.join(raiz, 'renders/som-curta.wav'); if (fs.existsSync(som)) fs.copyFileSync(som, path.join(dest, 'assets/som.wav')); console.log(dest);

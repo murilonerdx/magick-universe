@@ -1,0 +1,9 @@
+// Portão de qualidade sem render: rig, câmera desobstruída, cortes. node estudio/verificar.mjs serie/ep01/curta
+import path from 'node:path'; import { verificar } from './motor/ator.js'; const dir = path.resolve(process.argv[2]), { elenco, plano, FIM, cristal, TITULO } = await import(path.join(dir, 'filme.js')), { vale } = await import(path.join(dir, 'vale.js'));
+const { w } = vale(), E = elenco(w); let ok = true; for (const k in E) { const r = verificar(E[k], 196, TITULO); ok &&= r.ok; console.log(k, r.ok ? 'APROVADO' : 'REPROVADO', JSON.stringify(r)); }
+for (const vert of [0, 1]) { const ruim = {}; let salto = [0, 0], ant; for (let f = 0; f < FIM; f += 2) { const c = plano(f, vert, E), L = E.luma.pose(f), alvos = ['botas', 'chamado', 'sino', 'notas', 'corrida', 'chega', 'cantando', 'mao', 'blocos', 'portal'].includes(c.nome) ? [L.cabeca.toArray()] : c.nome === 'roda' ? [cristal(f)] : []; if (c.nome === 'botas') alvos[0][2] = 14.3;
+    for (let i = 0; i < 125; i++) { const o = [i % 5, Math.floor(i / 5) % 5, Math.floor(i / 25)].map(x => (x - 2) * .11); if (w.ler(...c.pos.map((x, j) => Math.floor(x + o[j])))) { (ruim[c.nome] ||= new Set()).add('bloco colado na lente'); break; } }
+    for (const a of alvos) { const d = Math.hypot(...a.map((x, i) => x - c.pos[i])); for (let t = .3; t < d - .3; t += .1) if (w.ler(...c.pos.map((x, i) => Math.floor(x + (a[i] - x) * t / d)))) { (ruim[c.nome] ||= new Set()).add('bloco na frente do personagem, q' + f); break; } }
+    if (ant && ant.nome === c.nome) { const s = Math.hypot(...c.pos.map((x, i) => x - ant.pos[i])); if (s > salto[0]) salto = [s, f]; } ant = c; }
+  const l = Object.entries(ruim).map(([k, v]) => k + ': ' + [...v].slice(0, 2).join(', ')); console.log(vert ? 'câmera 9:16' : 'câmera 16:9', l.length ? 'REPROVADO ' + l.join(' | ') : 'APROVADO', '| maior passo', salto[0].toFixed(2)); ok &&= !l.length; }
+process.exit(ok ? 0 : 1);

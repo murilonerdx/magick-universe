@@ -13,9 +13,9 @@
 | 1.1 | 8s | Aérea, avanço lento | Vale ao anoitecer: vila com janelas âmbar, árvores de folhas rosadas, ilha flutuante ao fundo. | — | Névoa baixa, folhas caindo | Vento, grilos; sino, quatro batidas |
 | 1.2 | 5s | Geral baixa, sobe para a ilha | Sob a ilha, pedra nua. Um único bloco se solta e some na névoa. | — | Última luz do sol na borda | Três notas, muito longe |
 | 1.3 | 5s | Rente ao chão, lateral | Botas de Luma entram em quadro, passo firme na trilha. | — | Poeira leve nos passos | Passos em terra |
-| 1.4 | 7s | Média frontal, recua com ela | Luma caminha. O sino toca, ela para e olha para trás. | LUMA (baixo): Já vou, tia. | Capa rígida acompanha o passo | Sino, quatro batidas |
+| 1.4 | 7s | Média frontal, recua com ela | Luma caminha. O sino toca, ela para e olha para trás. | LUMA: Já vou, tia! (baixo) Só vou ver quem tá cantando. | Capa rígida acompanha o passo | Sino, quatro batidas |
 | 1.5 | 5s | Sobre o ombro dela | Na vila, o sino balança na torre. Luma dá as costas e segue na direção contrária. | — | Brilho âmbar na torre | Última batida ecoa; passos |
-| 1.6 | 8s | Close, perfil | Andando, ela cantarola as três notas. Tenta uma quarta: errada. Tenta outra: pior. | LUMA: ...Falta uma. | Ciano tênue surge no rosto | Cristal responde: três notas |
+| 1.6 | 8s | Close, perfil | As três notas chegam pela trilha e param sem terminar. Ela espera a próxima. Não vem. | LUMA: Ué... parou no meio? Falta uma nota. | Ciano tênue surge no rosto | Cristal responde: três notas |
 | 1.7 | 6s | Geral, de costas | Ela corre trilha acima até um clarão ciano entre as árvores. | — | Folhas rosadas atravessam a luz | Corrida; notas crescem |
 
 ## Cena 2 — A Roda. Anoitecer.
@@ -25,7 +25,7 @@
 | 2.1 | 6s | Geral, grua desce | Círculo de pedras. No centro, um cristal ciano flutua e gira devagar. | — | Luz ciana pulsa a cada nota | Três notas, claras; grilos param |
 | 2.2 | 5s | Média, frontal | Luma entra andando, desacelera e para. Pisca duas vezes. | — | Ciano nos olhos verdes | Passos na pedra |
 | 2.3 | 5s | Detalhe do cristal | Ele gira. Dentro, um traço de luz vibra junto com a melodia. | — | Partículas sobem em espiral | Três notas; pausa |
-| 2.4 | 6s | Close, avanço lento | Ela inclina a cabeça, com medo de espantá-lo. | LUMA: Ele está... cantando? | Reflexo ciano no rosto | Pausa longa; uma nota |
+| 2.4 | 6s | Close, avanço lento | Ela inclina a cabeça, com medo de espantá-lo. | LUMA: Era você que tava cantando? | Reflexo ciano no rosto | Pausa longa; uma nota |
 | 2.5 | 5s | Média lateral | Luma ergue a mão direita sem tocar. O cristal se inclina para ela. | — | Fio de luz entre mão e cristal | Zumbido grave nasce |
 | 2.6 | 6s | Zenital | O círculo rúnico acende, pedra por pedra. A última hesita e acende. | — | Runas cianas correm pelo chão | Um tom por pedra |
 | 2.7 | 6s | Rente ao chão, inclina para cima | Blocos se soltam do chão e sobem em volta de Luma. Ela olha em torno. | — | Blocos flutuantes, poeira | Pedra estalando |
