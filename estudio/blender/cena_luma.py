@@ -147,7 +147,7 @@ def atua(q):
     if ouve>0: # mão em concha atrás da orelha: dedos para cima, palma para a frente
         bpy.context.view_layer.update(); C=P['DEF-Head'].matrix@B['DEF-Head'].matrix_local.inverted(); M0=B['IK-MSTR-Wrist.R'].matrix_local.to_3x3()
         de=Matrix(((-1,0,0),(0,0,-1),(0,1,0))).transposed(); y1=Vector((.30,.02,1)).normalized(); p1=Vector((.35,-1,0)); p1=(p1-y1*p1.dot(y1)).normalized(); pa=Matrix((y1,p1,y1.cross(p1))).transposed(); de=Matrix((Vector((-1,0,0)),Vector((0,0,-1)),Vector((-1,0,0)).cross(Vector((0,0,-1))))).transposed()
-        al=(C.to_3x3()@pa@de.inverted()@M0).to_4x4(); al.translation=C@Vector((-.178,-.030,1.075)); fk=P['FK-Wrist.R'].matrix.copy(); k=sv(ouve); mm=(fk.to_3x3().normalized().to_quaternion().slerp(al.to_quaternion(),k)).to_matrix().to_4x4(); mm.translation=fk.translation.lerp(al.translation,k)+Vector((-.05,-.05,0))*math.sin(math.pi*k); P['IK-MSTR-Wrist.R'].matrix=mm
+        al=(C.to_3x3()@pa@de.inverted()@M0).to_4x4(); al.translation=C@Vector((-.178,-.030,1.075)); fk=P['FK-Wrist.R'].matrix.copy(); k=sv(ouve); mm=(fk.to_3x3().normalized().to_quaternion().slerp(al.to_quaternion(),k)).to_matrix().to_4x4(); mm.translation=fk.translation.lerp(al.translation,k)+Vector((.05,-.13,0))*math.sin(math.pi*k); P['IK-MSTR-Wrist.R'].matrix=mm
     # rosto
     dentro=rampa(q,72,78); pose(SORRISO,.75*(1-rampa(q,60,66)),rosto); pose('eyemask_content',.35*(1-rampa(q,58,64)))
     pose('eyemask_concerned',.75*rampa(q,76,84)*(1-.4*rampa(q,186,194))); pose('eyemask_scared',.30*pulso(q,62,66,72,80)+.35*rampa(q,188,193))
