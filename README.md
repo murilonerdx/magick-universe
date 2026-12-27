@@ -4,13 +4,13 @@ An original animated fantasy series, made almost entirely with code. Characters 
 
 ![Luma in the cherry-pink forest](amostras/luma_bosque.png)
 
-▶ [Preview of the first Luma scene](amostras/luma_previa.mp4) (8.5 s, low resolution, Portuguese voice and captions)
+▶ [First Luma scene](amostras/luma_cena.mp4) (8.5 s, 1080p, Portuguese voice and captions)
 
 **The story.** In the Valley of Murmurs, crystals sing and every rune costs a sound: write one and you stop hearing something you love, forever. Luma, a 12-year-old apprentice who is only allowed to *read* runes, follows a three-note melody that always stops before the end.
 
 ## Status
 
-Work is paused. Season 1 is outlined and episode 1 is scripted. The first Blender scene is animated and previewed; its final render is two thirds done. See [docs/status.md](docs/status.md) for what is finished, what is weak and how to resume.
+Season 1 is outlined and episode 1 is scripted. The first Blender scene is rendered, with known flaws to fix. See [docs/status.md](docs/status.md) for what is finished, what is weak and how to resume.
 
 ## Three ways of making it
 
@@ -44,7 +44,6 @@ blender -b assets/baixados/ellie/arq.blend -P estudio/blender/cena_luma.py -- re
 | `scripts/` | Installers and asset downloads |
 | `docs/` | Documentation |
 | `amostras/` | Sample images and videos |
-| `partial-renders/` | Finished frames of the paused render |
 | `.claude/` | Agents and commands for running the studio with Claude Code |
 | `PROMPT-ESTUDIO.md` | The original studio brief and acceptance checklist (Portuguese) |
 
