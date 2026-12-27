@@ -14,3 +14,8 @@ Personagens, cenários, texturas, músicas, efeitos sonoros e nomes de Magick Un
 | Material | Autor | Licença | Uso |
 |---|---|---|---|
 | KayKit Adventurers 1.0, personagem Mage | Kay Lousberg (kaylousberg.com) | CC0 1.0 | só na comparação `amostras/comparacao_rigs.png` |
+
+## Teste no Blender (`estudio/blender/bosque.py`)
+- Personagem **Sprite** e a animação de caminhada: Blender Studio (*Sprite Fright*), licença CC-BY 4.0, https://studio.blender.org/characters/sprite/ . Mudanças: olhar, boca e sobrancelhas animados por nós, luz e cenário novos.
+- Comparados e disponíveis: **Ellie**, **Snow v3** e **Rain v2**, Blender Studio, CC-BY.
+- Natureza (musgo, trevo, samambaia, pedras, tronco, raízes, casca e chão): Poly Haven, CC0.

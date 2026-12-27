@@ -4,7 +4,7 @@
 
 | Rig | Licença | O que tem | O que falta para nós | Veredito |
 |---|---|---|---|---|
-| **Luma, rig próprio** (`estudio/motor`) | nossa | pé travado no chão, rosto, piscada, boca guiada pela voz, capa e chapéu com atraso, roda no navegador | poucas ações prontas | **protagonistas** |
+| **Luma, rig próprio** (`estudio/motor`) | nossa | versão 2, arredondada: tornozelo e pé que rola, quadril separado, mãos, rosto com pálpebra, sobrancelha, dentes e língua, boca guiada pela voz, capa e chapéu com atraso | poucas ações prontas | **protagonistas** |
 | [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | CC0 (conferida no `LICENSE.txt`) | mago, ladina, cavaleiro e bárbaro; 76 animações: magia, sentar, deitar, luta | rosto parado: não fala, não pisca | **figurantes** |
 | [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) | CC0, segundo a página de download | mais de 120 movimentos num esqueleto humano; 45 na versão grátis | precisa adaptar ao nosso corpo; sem rosto | fonte de **movimentos** |
 | [Kenney Blocky Characters](https://opengameart.org/content/blocky-characters) | CC0, segundo a página | 18 visuais e 27 animações, em blocos | corpo simples, sem rosto | reserva para multidão |
@@ -15,7 +15,7 @@ Medido aqui (`cenas/compara_rigs.js`): deslize máximo do pé de apoio, por quad
 
 | Rig | Andar | Correr |
 |---|---|---|
-| Luma | 0,0025 | 0,0025 |
+| Luma v2 | 0,00000004 | 0,00000004 |
 | KayKit | 0,019 a 0,032 | 0,012 a 0,031 |
 
 No KayKit a medida usa a melhor velocidade constante para cada ciclo; com o nosso travamento de pé por cima, ele melhora.
@@ -28,3 +28,9 @@ No KayKit a medida usa a melhor velocidade constante para cada ciclo; com o noss
 - HyperFrames move a cena pelo evento `hf-seek`; espera `window.__hf.buildReady`.
 - Clarões: no máximo 3 por segundo, regra comum de fotossensibilidade (WCAG 2.3.1).
 - Volume: −15 LUFS, entre o padrão de YouTube e o de redes verticais.
+
+## Virada para o Blender
+Personagem esculpido por código (blocos ou arredondado) não convenceu o dono do projeto duas vezes. Regra nova: **personagem vem pronto de artista, com licença livre; o estúdio cuida de atuação, cenário, luz, câmera, efeitos, som e montagem.**
+- Sprite (Blender Studio, CC-BY): 15 animações prontas, rosto completo. A caminhada `ANI-Sprite_Walk` avança de verdade: 0,0068 m por quadro em -Y, até o quadro ~200, com pé plantado.
+- Rosto: `ACT-MouthCorner.L/R` x+ (R espelhado) sobe o canto, y- alarga; `Jaw` rotação x abre; `MSTR-TGT-Eyes` é o alvo do olhar; `MSTR-Eyebrow` y sobe. Não use `animation_data_clear()`: apaga os controles do rosto.
+- Custo: 960x540, 16 amostras, 4 núcleos: cerca de 25 s por quadro. Sem placa de vídeo, 1 min de filme leva cerca de 10 h; com GPU cai muito.

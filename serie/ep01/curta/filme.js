@@ -23,7 +23,7 @@ export function elenco(w) {
   luma.falar(336, bocas.tia).falar(510, bocas.falta).falar(896, bocas.cantando);
   luma.expressao(296, 336, { sobrancelha: .8 }).expressao(336, 428, { sobrancelha: .35, sorriso: .5 }).expressao(484, 510, { sorriso: .8, sobrancelha: .3 }).expressao(510, 602, { sobrancelha: -.35 }).expressao(602, 624, { sobrancelha: 1, sorriso: .9, arregalar: .8 });
   luma.expressao(780, 852, { sobrancelha: .7, arregalar: .6 }).expressao(852, 960, { sobrancelha: .85, arregalar: .5 }).expressao(960, 1050, { sorriso: .9, sobrancelha: .6 }).expressao(1116, 1190, { sobrancelha: 1, arregalar: 1, boca: .25 }).expressao(1190, 1344, { sobrancelha: 1, arregalar: 1, boca: .4 });
-  luma.pisca = luma.pisca.filter(p => p < 780 || p > 1300).concat([818, 830, 905, 952, 1010, 1080]);
+  luma.pisca = luma.pisca.filter(p => (p < 780 && Math.abs(p - 345) > 9) || p > 1300).concat([818, 830, 905, 952, 1010, 1080]);
   return { luma };
 }
 // três notas ascendentes: instantes em que o cristal canta
