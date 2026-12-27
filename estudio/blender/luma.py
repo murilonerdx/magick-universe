@@ -46,8 +46,8 @@ def vestir():
     def pt(p):
         t=sv((.70-p.z)/.26); d=sv(.5+p.x/.09); c=.62*t; q={'DEF-Hip_Center':(1-c)*sv((.80-p.z)/.07),'DEF-Belly':(1-c)*(1-sv((.80-p.z)/.07)),'DEF-Thigh1.L':c*d,'DEF-Thigh1.R':c*(1-d)}; return q
     def dobra(p,a,j): k=sv((.74-p.z)/.36); r=1+k*(.085*math.sin(a*9+.6)+.04*math.sin(a*5+2)); return Vector((p.x*r,p.y*r*.86-.002,p.z+k*.010*math.sin(a*3+1)))
-    perfil=[(.074,.845),(.075,.81),(.077,.775),(.082,.745),(.094,.71),(.108,.66),(.122,.60),(.136,.54),(.149,.48),(.158,.435),(.161,.417),(.162,.40)]
-    torno('GEO-luma_tunica',perfil,[roxo,ouro],pt,faixa=lambda j:1 if j>=9 else 0,def_=dobra)
+    perfil=[(.050,.85),(.062,.82),(.0735,.79),(.079,.768),(.082,.745),(.094,.71),(.108,.66),(.122,.60),(.136,.54),(.149,.48),(.158,.435),(.161,.417),(.162,.40)]
+    torno('GEO-luma_tunica',perfil,[roxo,ouro],pt,faixa=lambda j:1 if j>=10 else 0,def_=dobra)
     torno('GEO-luma_cinto',[(.080,.752),(.0865,.755),(.0885,.767),(.0865,.779),(.079,.782)],[ouro],pt,def_=lambda p,a,j:Vector((p.x,p.y*.90-.002,p.z)),espessura=0)
     # chapéu: aba torta e ponta caída
     cab=lambda p:{'DEF-Head_Top':1}
@@ -82,3 +82,9 @@ def olhar(lado=0,cima=0):
     # o alvo dos olhos fica parado no mundo: sem isto a pupila some quando a cabeça inclina. lado e cima em graus, em relação ao rosto
     bpy.context.view_layer.update(); B=RIG.data.bones; P=RIG.pose.bones
     M=P['DEF-Head'].matrix@B['DEF-Head'].matrix_local.inverted(); a=B['MSTR-TGT-Eyes'].matrix_local.copy(); a.translation+=Vector((.88*math.tan(math.radians(lado)),0,.88*math.tan(math.radians(cima)))); P['MSTR-TGT-Eyes'].matrix=M@a; bpy.context.view_layer.update()
+def dedos(nome,lado): aplicar(nome,1,lambda b:b.endswith(lado) and ('Finger' in b or 'Splay' in b))
+def braco_solto(lado='.L',abre=0,dobra=.35):
+    # braço em FK, caído ao lado do corpo; as poses prontas da Ellie seguram a pochete, que a Luma não tem
+    P=RIG.pose.bones; g=1 if lado=='.L' else -1; P['PRP-UpperArm'+lado]['ik_left_arm' if g>0 else 'ik_right_arm']=0.0
+    for b,r in(('FK-UpperArm',(0,.05*g,(1.18-abre)*g)),('FK-Forearm',(-dobra,0,0)),('FK-Wrist',(-.08,.0,0))): q=P[b+lado]; q.rotation_mode='XYZ'; q.location=(0,0,0); q.rotation_euler=r
+    dedos('hand_relax',lado)
